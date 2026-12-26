@@ -1,38 +1,45 @@
 # 孔振 · KONG ZHEN — 个人能力展示站
 
-> 网络安全 & AI 安全开发工程师 · CAISP · 哈工大软件工程硕士  
-> **AI for Security · 白盒静态分析 · 攻防架构 · 车规合规**
+> 网络安全 & AI 安全开发工程师 · CAISP · 哈尔滨工业大学软件工程硕士  
+> **把攻击视角，变成防御能力。**
 
 在线访问：**https://kongzhenhit-code.github.io/**
 
 ---
 
-## 这个页面有多「炫酷」
+## 这一版做了什么
 
-- **黑客风启动终端**：首屏终端自动 `ssh` + `neofetch --profile` 逐字输出个人档案；鼠标划过背景时，Canvas 粒子网络会与指针连线。
-- **可交互的真实终端**：页面底部「06 终端」支持输入 `help` / `whoami` / `skills` / `projects` / `cve` / `awards` / `timeline` / `contact` / `matrix` / `sudo` 等命令，带历史记录（↑ ↓）与快捷命令按钮。
-- **Matrix 代码雨彩蛋**：在交互终端输入 `matrix` 即可切换全屏代码雨。
-- **能力雷达**：SVG 六维雷达图（AI for Security / 白盒静态分析 / 安全工具工程 / 渗透与攻防 / 安全架构与合规 / 车联网与 IoT），滚动到视口时动画展开。
-- **项目矩阵**：9 个重点战役卡片，可按 AI 安全 / 白盒分析 / 渗透攻防 / 合规架构 / 安全工程 / 开源 实时筛选。
-- **CVE 墙**：8 项 CVE 编号一键复制；华为体系荣誉、项目战功、竞赛与社区荣誉墙 + 认证卡。
-- **职业时间线**：哈工大 → Opera → 腾讯 → 国家电网 → 京东 → 华为，交错发光时间轴。
-- **细节**：故障文字（Glitch）、渐变光晕、网格 + 噪点 + 扫描线、环形光标、滚动进度条、卡片聚光、数字滚动、跑马灯。
-- **工程底线**：零框架、零外部依赖（不加载任何 CDN / 字体 / 图片），纯手写 HTML + CSS + JS；响应式适配手机；支持 `prefers-reduced-motion` 降级；JS 异常时 4.5s 自动回退为全量可见；键盘可操作。
+采用「发布会」式的大图叙事：少文字、大标题、整屏视觉、滚动驱动的转场。
+
+- **首屏 Hero**：大标题 + 主视觉渲染图 + 四项核心数字（14+ 年技术生涯 / 12+ 年安全攻防一线 / 8 项 CVE / 16+ 荣誉认证）。
+- **滚动故事（sticky）**：4 屏固定在视口，随页面滚动交叉淡入切换 —— 白盒静态分析、AI for Security、渗透与攻防、车规安全。
+- **能力矩阵 Bento**：6 张图卡，覆盖 AI for Security、自研白盒引擎、渗透与攻防、车规安全、鸿蒙上架检测、智能防护。
+- **代表项目**：9 张卡片横向滚动（scroll-snap），支持左右按钮翻页。
+- **视觉长廊**：图片自动横向滚动（胶片效果），悬停暂停。
+- **漏洞致谢与荣誉**：8 个 CVE 编号一键复制 + 华为体系 / 项目战功 / 竞赛社区 / 认证四组记录。
+- **职业轨迹**：2007 → 至今，六段履历。
+- **交互终端**：输入 `help`、`whoami`、`skills`、`projects`、`cve`、`awards`、`timeline`、`contact`、`matrix`、`sudo` 等命令，支持 ↑↓ 历史与快捷按钮。
+- **联系方式**：GitHub / Gitee / 秋夜海棠 / 技术博客。
+
+## 性能与体验
+
+- 零框架、零外部字体、零构建；HTML / CSS / JS 全部手写。
+- 动效只用 `transform` / `opacity`，滚动事件用 `requestAnimationFrame` 合帧；除滚动故事外无常驻动画循环。
+- 图片全部 `loading="lazy" decoding="async"`，并写明宽高避免布局抖动。
+- 适配手机端；支持 `prefers-reduced-motion`（自动静态化，不播放滚动叙事）；JS 异常时 5s 自动回退为全量可见。
 
 ## 文件结构
 
 ```
 .
-├── index.html    # 全部页面结构与内容（语义化 HTML + JSON-LD）
-├── style.css     # 全部视觉、动画与响应式样式
-├── app.js        # 粒子背景、雷达、打字机、终端、筛选、代码雨等全部交互
-├── .nojekyll     # 跳过 Jekyll 处理，直接静态发布
+├── index.html    # 页面结构与全部内容
+├── style.css     # 视觉、布局、动效与响应式
+├── app.js        # 滚动叙事、入场、计数、横滑、终端、代码雨等交互
+├── .nojekyll     # 跳过 Jekyll 处理
 └── README.md
 ```
 
 ## 本地预览
-
-直接双击 `index.html` 即可（无构建、无依赖）；或：
 
 ```bash
 python3 -m http.server 8000
@@ -44,16 +51,15 @@ python3 -m http.server 8000
 仓库 `main` 分支即 GitHub Pages 发布源，推送后自动构建，无需 Actions：
 
 ```bash
-git add .
-git commit -m "feat: update portfolio"
-git push origin main
+git add . && git commit -m "feat: update" && git push origin main
 ```
 
 ## 修改指南
 
-- 文案 / 项目 / 荣誉：直接改 `index.html` 对应区块。
-- 终端命令 / 技能值 / 雷达数值：改 `app.js` 中的 `skills`、`cmds`、`initRadar()` 数据。
-- 主题色：改 `style.css` 顶部 `:root` 变量（`--cyan` / `--violet` / `--green` / `--pink` / `--bg`）。
+- 文案 / 项目 / 荣誉：改 `index.html` 对应区块。
+- 主题色与排版：改 `style.css` 顶部 `:root` 变量（`--cyan` / `--violet` / `--ink` / `--bg`）。
+- 终端命令与自评数据：改 `app.js` 中 `skills` 与 `cmds`。
+- 图片：目前引用生成图的外链（`aka.doubaocdn.com`）。若要完全自持，把图片下载到仓库 `assets/` 目录，再把 `index.html` 里的 `src` 换成相对路径即可。
 
 ## 内容来源
 

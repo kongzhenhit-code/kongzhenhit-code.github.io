@@ -2,697 +2,306 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>孔振 KONG ZHEN · 网络安全 &amp; AI 安全开发工程师</title>
-<meta name="description" content="孔振（KONG ZHEN）—— 网络安全 &amp; AI 安全开发工程师，CAISP。专注 AI for Security、自研白盒静态分析引擎、整车网络安全与自动化渗透。14 年技术生涯、12 年安全一线，8 项 CVE 致谢，华为体系 5 大领域专业级认证。">
+<meta name="description" content="孔振（KONG ZHEN）—— 网络安全 &amp; AI 安全开发工程师，CAISP。把攻击视角，变成防御能力：AI for Security、自研白盒静态分析引擎、整车网络安全与自动化渗透。">
 <meta name="author" content="孔振">
-<meta name="keywords" content="孔振,KONG ZHEN,网络安全,AI安全,AI for Security,白盒审计,静态分析,污点追踪,IFDS,CodeQL,渗透测试,ISO/SAE 21434,车联网安全,鸿蒙安全,自动化渗透,CVE">
-<meta name="theme-color" content="#04060d">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="孔振 KONG ZHEN · 网络安全 &amp; AI 安全开发工程师">
-<meta property="og:description" content="AI for Security · 白盒静态分析 · 攻防架构 · 车规合规 —— 把攻击视角，转化为防御能力。">
+<meta property="og:description" content="把攻击视角，变成防御能力。AI for Security · 自研白盒引擎 · 渗透与攻防 · 车规安全。">
 <meta property="og:url" content="https://kongzhenhit-code.github.io/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%233de8ff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2304060d'/%3E%3Cpolygon points='32,5 56,19 56,45 32,59 8,45 8,19' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EK%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__kzReady){document.documentElement.classList.remove('js');}},4500);</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='-apple-system,PingFang SC,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3E孔%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://aka.doubaocdn.com" crossorigin>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__kzReady){document.documentElement.classList.remove('js');}},5000);</script>
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"Person",
-  "name":"孔振",
-  "alternateName":"KONG ZHEN",
-  "jobTitle":"网络安全 & AI 安全开发工程师",
-  "alumniOf":"哈尔滨工业大学",
-  "knowsAbout":["AI for Security","白盒静态分析","IFDS","污点追踪","渗透测试","ISO/SAE 21434","车联网安全","自动化渗透","CodeQL","鸿蒙安全"],
-  "sameAs":["https://github.com/hatface","https://github.com/kongzhenhit-code","https://gitee.com/flycat","https://gitee.com/flycat/qiuyehaitang","https://my.oschina.net/u/812640"]
-}
+{"@context":"https://schema.org","@type":"Person","name":"孔振","alternateName":"KONG ZHEN","jobTitle":"网络安全 & AI 安全开发工程师","alumniOf":"哈尔滨工业大学","knowsAbout":["AI for Security","白盒静态分析","IFDS","污点追踪","渗透测试","ISO/SAE 21434","车联网安全","自动化渗透","CodeQL","鸿蒙安全"],"sameAs":["https://github.com/hatface","https://github.com/kongzhenhit-code","https://gitee.com/flycat","https://gitee.com/flycat/qiuyehaitang","https://my.oschina.net/u/812640"]}
 </script>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<canvas id="rain" aria-hidden="true"></canvas>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="orb orb-a" aria-hidden="true"></div>
-<div class="orb orb-b" aria-hidden="true"></div>
-<div class="orb orb-c" aria-hidden="true"></div>
-<div class="scanline" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到正文</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ==================== 导航 ==================== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="logo" href="#home" aria-label="孔振 · 返回首页">
-      <span class="logo-mark">K</span>
-      <span class="logo-text"><b>KONG<span style="color:var(--cyan)">//</span>ZHEN</b><small>SECURITY × AI</small></span>
-    </a>
+    <a class="brand" href="#top" aria-label="孔振 · 回到顶部">孔振</a>
     <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <a href="#about"><i>01</i>关于</a>
-      <a href="#capabilities"><i>02</i>能力</a>
-      <a href="#projects"><i>03</i>项目</a>
-      <a href="#honors"><i>04</i>漏洞·荣誉</a>
-      <a href="#career"><i>05</i>履历</a>
-      <a href="#terminal"><i>06</i>终端</a>
-      <a href="#contact"><i>07</i>联系</a>
-      <a class="nav-gh" href="https://github.com/hatface" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#abilities">能力</a>
+      <a href="#work">作品</a>
+      <a href="#honors">荣誉</a>
+      <a href="#career">履历</a>
+      <a href="#terminal">终端</a>
     </nav>
-    <button class="burger" id="burger" aria-label="切换导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <a class="nav-gh" href="https://github.com/hatface" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
-<main>
+<main id="main">
 <!-- ==================== HERO ==================== -->
-<section class="hero" id="home">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-main">
-        <div class="status"><span class="dot"></span>AI FOR SECURITY · 网络安全 &amp; AI 安全开发工程师</div>
-        <h1 class="hero-name"><span class="glitch" data-text="孔振">孔振</span></h1>
-        <div class="hero-en">KONG <b>ZHEN</b> <span style="opacity:.45">//</span> SEC × AI</div>
-        <div class="role-line" aria-live="off"><span class="prompt">$</span><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
-        <p class="hero-desc">14 年技术生涯 · 12 年安全攻防一线。在华为从事<b>网络安全开发、安全测试与安全架构设计</b>，专注 <b>AI for Security</b>、自研<b>白盒静态分析引擎</b>与<b>整车网络安全</b>落地 —— 把攻击视角，转化为防御能力。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#capabilities">探索能力矩阵
-            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#terminal">打开终端
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2-3 2M13 14h4"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="https://gitee.com/flycat/qiuyehaitang" target="_blank" rel="noopener">开源 · 秋夜海棠 ↗</a>
-        </div>
-        <div class="chips">
-          <span class="chip"><i>◆</i>CAISP 持证</span>
-          <span class="chip"><i>◆</i>哈工大 · 软件工程硕士</span>
-          <span class="chip"><i>◆</i>华为 5 领域专业级认证</span>
-          <span class="chip"><i>◆</i>8× CVE 致谢</span>
-          <span class="chip"><i>◆</i>nginx credited</span>
-        </div>
-      </div>
-
-      <div class="term" aria-label="个人档案终端">
-        <div class="term-bar">
-          <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="term-title">kongzhen@hatface: ~/profile — zsh</div>
-          <div class="term-live">LIVE</div>
-        </div>
-        <div class="term-body" id="bootLog"><span class="c-dim">[ loading profile ... ]</span></div>
-      </div>
-
-      <div class="hero-metrics">
-        <div class="metric"><div class="num"><span data-count="14">0</span><sup>+</sup></div><div class="lbl">年技术生涯 · 2012 → 2026</div></div>
-        <div class="metric"><div class="num"><span data-count="12">0</span><sup>+</sup></div><div class="lbl">年安全攻防一线</div></div>
-        <div class="metric"><div class="num"><span data-count="8">0</span></div><div class="lbl">项 CVE 漏洞编号致谢</div></div>
-        <div class="metric"><div class="num"><span data-count="16">0</span><sup>+</sup></div><div class="lbl">项荣誉 · 奖项 · 认证</div></div>
-      </div>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">孔振 · KONG ZHEN</p>
+    <h1 class="hero-title">把攻击视角，<br><span class="grad">变成防御能力。</span></h1>
+    <p class="hero-sub">网络安全 &amp; AI 安全开发工程师 · CAISP · 哈工大软件工程硕士</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="#abilities">查看能力</a>
+      <a class="btn btn-line" href="#terminal">交互终端</a>
     </div>
   </div>
-  <div class="scroll-hint" aria-hidden="true"><div class="mouse"></div>SCROLL</div>
+  <figure class="hero-visual" data-reveal>
+    <img src="https://aka.doubaocdn.com/s/phJvfklpv1" width="1280" height="720" alt="黑底上悬浮的金属与玻璃折叠结构，泛着青紫色光" fetchpriority="high" decoding="async">
+  </figure>
+  <ul class="specs">
+    <li><b><span data-count="14">14</span><sup>+</sup></b><span>年技术生涯</span></li>
+    <li><b><span data-count="12">12</span><sup>+</sup></b><span>年安全攻防一线</span></li>
+    <li><b><span data-count="8">8</span></b><span>项 CVE 漏洞致谢</span></li>
+    <li><b><span data-count="16">16</span><sup>+</sup></b><span>项荣誉与认证</span></li>
+  </ul>
 </section>
 
-<!-- 关键词跑马灯 -->
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
-
-<!-- ==================== 01 关于我 ==================== -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">01 / PROFILE</div>
-      <div class="sec-titles"><h2 class="sec-title">关于我<em>Profile · AI × Security</em></h2></div>
-      <p class="sec-sub">把攻击视角转化为防御能力，把安全能力工程化、自动化、AI 化。</p>
-      <div class="sec-ghost" aria-hidden="true">PROFILE</div>
+<!-- ==================== 滚动故事（sticky） ==================== -->
+<section class="story" id="story" aria-label="核心能力">
+  <div class="story-pin">
+    <div class="story-stage" aria-hidden="true">
+      <figure class="story-slide" data-i="0">
+        <img src="https://aka.doubaocdn.com/s/aFVOmj9NC6" width="1040" height="780" alt="" decoding="async">
+      </figure>
+      <figure class="story-slide" data-i="1">
+        <img src="https://aka.doubaocdn.com/s/JXO8Zmv7kd" width="920" height="920" alt="" loading="lazy" decoding="async">
+      </figure>
+      <figure class="story-slide" data-i="2">
+        <img src="https://aka.doubaocdn.com/s/X2EcQejHxH" width="1040" height="780" alt="" loading="lazy" decoding="async">
+      </figure>
+      <figure class="story-slide" data-i="3">
+        <img src="https://aka.doubaocdn.com/s/8W4JWkUSUV" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      </figure>
     </div>
-    <div class="about-grid">
-      <div data-reveal>
-        <p class="lead">安全攻防实战出身，擅长把攻击技术嵌入安全开发流程；<span class="grad">2 年 AI 应用开发</span>经验，双栈融合，把 AI 落到白盒安全自动化工具里，践行 <span class="grad">AI for Security</span>。</p>
-        <p class="about-text">持证 CAISP，开源 AI 白盒审计助手「秋夜海棠」；曾独立完成多家大型企业的渗透测试，识别并修复多个高价值漏洞；在 Fuzz 测试、渗透测试及白盒扫描领域有深厚技术积累，能在高强度安全环境下持续输出高质量研究成果。</p>
-        <div class="adv">
-          <div class="adv-item">
-            <div class="adv-num">01</div>
-            <div><h4>AI × 安全 双栈</h4><p>把 AI 技术应用于白盒安全自动化工具与持续漏洞发现，融合 AI for Security 理念，显著提升漏洞识别的效率与准确性；持证 CAISP，开源「秋夜海棠」AI 白盒审计助手。</p></div>
-          </div>
-          <div class="adv-item">
-            <div class="adv-num">02</div>
-            <div><h4>攻防实战纵深</h4><p>深耕网络安全领域多年，精准洞察常态化新形势下攻击态势的演变；独立完成多家大型企业渗透测试，识别并修复多个高价值漏洞，把攻击视角转化为防御能力。</p></div>
-          </div>
-          <div class="adv-item">
-            <div class="adv-num">03</div>
-            <div><h4>安全左移 · 工程化</h4><p>擅长把攻击技术与安全开发流程相结合（SDL），推动安全左移；在 Fuzz 测试、渗透测试、白盒扫描领域具备深厚技术积累，持续输出高质量安全研究成果。</p></div>
-          </div>
-          <div class="adv-item">
-            <div class="adv-num">04</div>
-            <div><h4>体系化认证</h4><p>拥有华为体系开发、安全测试、架构设计、安全架构设计等 5 个领域的专业级证书；哈尔滨工业大学软件工程本硕出身，工程底子扎实。</p></div>
-          </div>
-        </div>
+    <div class="story-copy">
+      <div class="story-item" data-i="0">
+        <p class="eyebrow">01 · 白盒静态分析</p>
+        <h2>从字节码到 IR，逐层追踪数据流。</h2>
+        <p>字节码 + AST 双前端，自研 IR，复用 IFDS 与污点追踪算法，覆盖 OWASP TOP10。</p>
       </div>
-
-      <div class="radar-card" data-reveal style="--d:.12s">
-        <div class="radar-head"><h3>能力雷达</h3><span>CAPABILITY RADAR</span></div>
-        <div class="radar-wrap">
-          <svg id="radar" class="radar-svg" viewBox="0 0 460 456" role="img" aria-label="能力雷达图：AI for Security 96、白盒静态分析 95、安全工具工程 93、渗透与攻防 92、安全架构与合规 90、车联网与 IoT 88"></svg>
-        </div>
-        <div class="radar-foot">
-          <div><span>自研引擎</span><b>字节码 + AST + IR</b></div>
-          <div><span>分析方法</span><b>IFDS · 污点追踪</b></div>
-          <div><span>工程落地</span><b>鸿蒙上架检测</b></div>
-          <div><span>整车保障</span><b>上线零安全缺陷</b></div>
-        </div>
+      <div class="story-item" data-i="1">
+        <p class="eyebrow">02 · AI for Security</p>
+        <h2>让 AI 持续发现高危漏洞。</h2>
+        <p>把大模型与 Agent 工作流接入漏洞发现闭环，Loop Engineering 与 Harness Engineering 已在项目中落地。</p>
+      </div>
+      <div class="story-item" data-i="2">
+        <p class="eyebrow">03 · 渗透与攻防</p>
+        <h2>以攻击者视角，验证每一道防线。</h2>
+        <p>Web 全链路、内网横向、整车渗透；基于 ATT&amp;CK 的自动化渗透框架 OctoPus。</p>
+      </div>
+      <div class="story-item" data-i="3">
+        <p class="eyebrow">04 · 车规安全</p>
+        <h2>上线，零信息安全缺陷。</h2>
+        <p>主导 ISO/SAE 21434 落地，覆盖赛力斯、尊界、享界等项目。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 02 能力矩阵 ==================== -->
-<section id="capabilities">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">02 / CAPABILITIES</div>
-      <div class="sec-titles"><h2 class="sec-title">能力矩阵<em>Capabilities · What I Do</em></h2></div>
-      <p class="sec-sub">从 AI 持续挖洞，到自研白盒引擎、整车安全与合规架构。</p>
-      <div class="sec-ghost" aria-hidden="true">SKILLSET</div>
+<!-- ==================== 能力 · Bento ==================== -->
+<section class="section" id="abilities">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">能力矩阵</p>
+    <h2 class="title">六个方向，<span class="grad">一条完整链路。</span></h2>
+  </div>
+  <div class="bento">
+    <article class="tile t-wide" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/BxUsxTrRhF" width="620" height="620" alt="神经元般的发光线条环绕一面深色盾牌" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>AI for Security</h3><p>以 AI 持续挖掘系统高危漏洞</p></div>
+    </article>
+    <article class="tile" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/WtkRkIlTes" width="760" height="570" alt="光束穿过层层玻璃板，显出内部电路" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>自研白盒引擎</h3><p>字节码 · AST · IR · IFDS</p></div>
+    </article>
+    <article class="tile" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/yeesI3CcQt" width="760" height="570" alt="黑色晶体盾牌挡住一道紫红色光刃" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>渗透与攻防</h3><p>Web · 内网 · 整车</p></div>
+    </article>
+    <article class="tile t-wide" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/UW7wOsdwfP" width="880" height="495" alt="暗色电动车侧面轮廓，车身贯穿一道青色光带" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>车规安全</h3><p>ISO/SAE 21434 落地</p></div>
+    </article>
+    <article class="tile" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/CeDJdU1l1E" width="620" height="826" alt="悬浮的磨砂玻璃手机，扫描光栅穿过机身" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>鸿蒙上架检测</h3><p>AI 静态分析落地</p></div>
+    </article>
+    <article class="tile t-wide" data-reveal>
+      <img src="https://aka.doubaocdn.com/s/Va7Eiba3iA" width="620" height="465" alt="六边形能量玻璃墙挡下红色粒子流" loading="lazy" decoding="async">
+      <div class="tile-txt"><h3>智能防护</h3><p>机器学习 WAF · HIDS · 云安全</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 作品 · 横滑 ==================== -->
+<section class="section work-sec" id="work">
+  <div class="sec-head row" data-reveal>
+    <div>
+      <p class="eyebrow">项目实践</p>
+      <h2 class="title">代表项目。</h2>
     </div>
+    <div class="rail-btns">
+      <button class="round" id="railPrev" aria-label="上一张">‹</button>
+      <button class="round" id="railNext" aria-label="下一张">›</button>
+    </div>
+  </div>
 
-    <div class="cap-grid">
-      <article class="cap-card" data-reveal>
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v2M12 3v2M15 3v2M9 19v2M12 19v2M15 19v2M3 9h2M3 12h2M3 15h2M19 9h2M19 12h2M19 15h2"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></div>
-          <span class="cap-no">/ 01</span>
-        </div>
-        <h3>AI for Security</h3>
-        <p>把大模型与 Agent 工作流引入漏洞发现闭环 —— 追踪业界态势，落地 Loop Engineering 与 Harness Engineering，用 AI 持续发现系统高危漏洞。</p>
-        <ul class="cap-list">
-          <li>AI 持续挖掘系统高危漏洞，赋能项目交付</li>
-          <li>AI 静态代码分析落地鸿蒙单框架上架检测</li>
-          <li>基于 AI 的合规报告分析顶层设计</li>
-          <li>开源「秋夜海棠」人工智能白盒审计助手</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">LLM Agent</span><span class="tag">Loop Engineering</span><span class="tag">Harness Engineering</span><span class="tag">AI 合规</span></div>
-      </article>
+  <div class="rail" id="rail" tabindex="0" aria-label="作品列表，可横向滚动">
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/Ax0kN2Vw4I" width="700" height="700" alt="发光线网环绕盾牌" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">AI 安全</span><h3>AI for Security</h3><p>持续发现系统高危漏洞</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/Nq9ZFImVRq" width="820" height="615" alt="光束切开叠层玻璃" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">白盒分析</span><h3>自研白盒分析引擎</h3><p>字节码 + AST + 自研 IR + IFDS</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/IsYF29CEYb" width="640" height="853" alt="被扫描光栅穿透的玻璃手机" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">AI 安全</span><h3>鸿蒙单框架上架检测</h3><p>AI 静态代码分析落地</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/UpVF7lHCf9" width="620" height="620" alt="透明盾牌中央嵌着琥珀色光环" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">合规架构</span><h3>AI × ISO/SAE 21434</h3><p>需求导入与合规报告顶层设计</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/dV8dQKpi9A" width="900" height="506" alt="暗色电动车侧影与青色光带" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">渗透攻防</span><h3>赛力斯 · 尊界 · 享界</h3><p>整车网络安全上线保障，零缺陷</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/veROoCSsRp" width="700" height="700" alt="镀铬章鱼雕塑，触腕泛着紫青色光" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">自动化</span><h3>OctoPus 自动化渗透框架</h3><p>ATT&amp;CK 驱动 · AI 自动化渗透</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/aYnUqlG1Nj" width="820" height="461" alt="黑色键帽，顶部边缘泛着青光" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">安全工具</span><h3>CodeQL / Clang + Java 插桩</h3><p>白盒审计工具与插件扩展</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/YeoJlyueUd" width="700" height="525" alt="六边形能量墙挡下红色粒子流" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">数据防护</span><h3>机器学习 WAF</h3><p>攻击识别准确率 88% · 京东</p></div>
+    </article>
+    <article class="card">
+      <figure><img src="https://aka.doubaocdn.com/s/jyBkNEUzD9" width="760" height="760" alt="黑底上一朵发光的玻璃海棠花" loading="lazy" decoding="async"></figure>
+      <div class="card-body"><span class="cat">开源</span><h3>秋夜海棠 · AI 白盒审计助手</h3><p>开源在 Gitee · flycat/qiuyehaitang</p></div>
+    </article>
+  </div>
+</section>
 
-      <article class="cap-card" data-reveal style="--d:.08s">
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
-          <span class="cap-no">/ 02</span>
-        </div>
-        <h3>白盒静态分析引擎</h3>
-        <p>自研字节码解析 + AST 解析双路径白盒分析软件，复用 IFDS、污点追踪等业界算法实现数据流分析，并设计了一种自有 IR。</p>
-        <ul class="cap-list">
-          <li>字节码解析 / AST 解析 双前端</li>
-          <li>自研 IR，支撑跨函数数据流分析</li>
-          <li>覆盖 OWASP TOP10 常见漏洞</li>
-          <li>整理白盒审计方法论，固化为团队信息安全资产</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">Java 字节码</span><span class="tag">AST</span><span class="tag">IR</span><span class="tag">IFDS</span><span class="tag">污点追踪</span></div>
-      </article>
+<!-- ==================== 视觉长廊（自动滚动胶片） ==================== -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    <figure><img src="https://aka.doubaocdn.com/s/Ax0kN2Vw4I" alt="" loading="lazy" decoding="async"><figcaption>AI for Security</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/aFVOmj9NC6" alt="" loading="lazy" decoding="async"><figcaption>白盒静态分析</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/veROoCSsRp" alt="" loading="lazy" decoding="async"><figcaption>OctoPus</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/8W4JWkUSUV" alt="" loading="lazy" decoding="async"><figcaption>整车网络安全</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/jyBkNEUzD9" alt="" loading="lazy" decoding="async"><figcaption>秋夜海棠</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/UpVF7lHCf9" alt="" loading="lazy" decoding="async"><figcaption>ISO/SAE 21434</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/CeDJdU1l1E" alt="" loading="lazy" decoding="async"><figcaption>鸿蒙上架检测</figcaption></figure>
+    <figure><img src="https://aka.doubaocdn.com/s/Va7Eiba3iA" alt="" loading="lazy" decoding="async"><figcaption>机器学习 WAF</figcaption></figure>
+  </div>
+</div>
 
-      <article class="cap-card" data-reveal style="--d:.16s">
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
-          <span class="cap-no">/ 03</span>
-        </div>
-        <h3>安全工具与插件工程</h3>
-        <p>二次开发 CodeQL 与 Clang，深入 Java 插桩，构建贴合研发流程的白盒审计工具，把「发现问题 → 闭环修复」的效率拉满。</p>
-        <ul class="cap-list">
-          <li>CodeQL / Clang 二次开发，覆盖 Java 与 C 语言</li>
-          <li>Java 插桩技术开发 JavaWeb 审计工具</li>
-          <li>新增白盒审计工具插件，提升闭环效率</li>
-          <li>被动扫描器 / 机器学习 WAF / HIDS 等安全实践</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">CodeQL</span><span class="tag">Clang</span><span class="tag">Java 插桩</span><span class="tag">WAF</span><span class="tag">HIDS</span></div>
-      </article>
-
-      <article class="cap-card" data-reveal>
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></div>
-          <span class="cap-no">/ 04</span>
-        </div>
-        <h3>渗透测试与红蓝攻防</h3>
-        <p>独立完成多家大型企业渗透测试；从外网打点到内网横向、权限维持，把一线攻击视角沉淀为可持续的防御能力。</p>
-        <ul class="cap-list">
-          <li>赛力斯 / 尊界 / 享界 整车网络安全上线测试与渗透</li>
-          <li>Web：XSS / SQLi / SSRF / CSRF / 文件上传 / 压缩炸弹 / 条件竞争 / 组合利用</li>
-          <li>内网横向渗透与权限维持，多次拿下 shell</li>
-          <li>护网行动、『一带一路』信息安全检查</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">Web 渗透</span><span class="tag">内网横向</span><span class="tag">STRIDE</span><span class="tag">护网</span></div>
-      </article>
-
-      <article class="cap-card" data-reveal style="--d:.08s">
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-5"/></svg></div>
-          <span class="cap-no">/ 05</span>
-        </div>
-        <h3>车规安全与合规架构</h3>
-        <p>主导基于 AI 的 ISO/SAE 21434 信息安全落地，把标准条款转化为可执行的安全特性、测试活动与合规报告。</p>
-        <ul class="cap-list">
-          <li>ISO/SAE 21434 需求导入与信息安全特性识别</li>
-          <li>AI 合规报告分析的顶层设计</li>
-          <li>车 BU MDC 产品线自动化渗透设计与编排</li>
-          <li>整车项目上线零信息安全缺陷，收获客户感谢信</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">ISO/SAE 21434</span><span class="tag">安全架构</span><span class="tag">STRIDE</span><span class="tag">合规报告</span></div>
-      </article>
-
-      <article class="cap-card" data-reveal style="--d:.16s">
-        <div class="cap-top">
-          <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10 18.2h4M9.5 6.5h5M9.5 10h5"/></svg></div>
-          <span class="cap-no">/ 06</span>
-        </div>
-        <h3>IoT · 移动 · 云安全</h3>
-        <p>熟悉 aarch64 体系下的 IoT 安全，带领团队执行渗透测试；对 Android、鸿蒙 App 安全与云安全均有涉猎与实践。</p>
-        <ul class="cap-list">
-          <li>aarch64 体系 IoT 安全研究与团队渗透</li>
-          <li>Android 安全与鸿蒙 App 安全</li>
-          <li>云安全实践；参与鸿蒙星盾开发（金码奖）</li>
-          <li>IDC 建设：WAF / IDS / IPS / 数据库审计 / 防火墙 / 流量审计部署与加固</li>
-        </ul>
-        <div class="cap-tags"><span class="tag">aarch64</span><span class="tag">Android</span><span class="tag">HarmonyOS</span><span class="tag">云安全</span></div>
-      </article>
+<!-- ==================== 荣誉 ==================== -->
+<section class="section" id="honors">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">漏洞致谢与荣誉</p>
+    <h2 class="title">来自真实世界的<span class="grad">记录。</span></h2>
+  </div>
+  <div class="honor" data-reveal>
+    <figure class="honor-vis">
+      <img src="https://aka.doubaocdn.com/s/4hIVjgy1yF" width="760" height="760" alt="琥珀色晶体奖章悬浮在光束中" loading="lazy" decoding="async">
+    </figure>
+    <div class="honor-main">
+      <div class="cve-title"><b>8</b><span>项 CVE 漏洞编号致谢</span><em>nginx credited</em></div>
+      <div class="cve-grid" id="cveGrid">
+        <button class="cve" data-cve="CVE-2026-62946">CVE-2026-62946</button>
+        <button class="cve" data-cve="CVE-2026-64685">CVE-2026-64685</button>
+        <button class="cve" data-cve="CVE-2026-63620">CVE-2026-63620</button>
+        <button class="cve" data-cve="CVE-2026-63045">CVE-2026-63045</button>
+        <button class="cve" data-cve="CVE-2026-63292">CVE-2026-63292</button>
+        <button class="cve" data-cve="CVE-2026-46729">CVE-2026-46729</button>
+        <button class="cve" data-cve="CVE-2026-48005">CVE-2026-48005</button>
+        <button class="cve" data-cve="CVE-2026-63686">CVE-2026-63686</button>
+      </div>
+      <dl class="honor-list">
+        <div><dt>华为体系</dt><dd>杭研所长奖·先锋奖 · 数据通信产品线总裁奖 · 质量之星 · 明日之星</dd></div>
+        <div><dt>项目战功</dt><dd>赛力斯 M9 / M8 冲锋奖 · 杭研所部长奖 · 鸿蒙星盾金码奖</dd></div>
+        <div><dt>竞赛社区</dt><dd>国网信息安全竞赛第四名 · 小米 SRC 质量第三 · 阿里 SRC 月度第三</dd></div>
+        <div><dt>认证</dt><dd>CAISP · 华为 5 大领域专业级认证</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ==================== 03 项目战役 ==================== -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">03 / SELECTED WORK</div>
-      <div class="sec-titles"><h2 class="sec-title">项目战役<em>Selected Work · 从 0 到 1 的硬仗</em></h2></div>
-      <p class="sec-sub">AI 挖洞、白盒引擎、整车安全、自动化渗透、车规合规。</p>
-      <div class="sec-ghost" aria-hidden="true">WORK</div>
-    </div>
-
-    <div class="proj-bar" data-reveal>
-      <div class="filters" role="group" aria-label="项目分类筛选">
-        <button class="filter active" data-filter="all">全部<em>09</em></button>
-        <button class="filter" data-filter="ai">AI 安全<em>02</em></button>
-        <button class="filter" data-filter="whitebox">白盒分析<em>01</em></button>
-        <button class="filter" data-filter="offense">渗透攻防<em>02</em></button>
-        <button class="filter" data-filter="compliance">合规架构<em>01</em></button>
-        <button class="filter" data-filter="engineering">安全工程<em>02</em></button>
-        <button class="filter" data-filter="opensource">开源<em>01</em></button>
-      </div>
-      <div class="proj-count">SHOWING <b id="projShown">09</b> / 09</div>
-    </div>
-
-    <div class="proj-grid" id="projGrid">
-      <!-- 1 -->
-      <article class="proj wide" data-cat="ai" data-reveal>
-        <div class="proj-head"><span class="proj-cat">AI 安全</span><span class="proj-no">/ 01</span></div>
-        <h3>AI for Security · 持续漏洞发现体系</h3>
-        <p>研发 AI for Security 能力，用 AI 持续发现系统高危漏洞；追踪业界最新攻防态势，把 Loop Engineering 与 Harness Engineering 落地到实际项目中，赋能项目交付。</p>
-        <ul class="proj-list">
-          <li>AI 持续发现系统高危漏洞，形成可复用的挖洞工作流</li>
-          <li>Loop Engineering / Harness Engineering 工程范式落地</li>
-          <li>追踪业界前沿安全态势，反哺团队检测规则与工具链</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">AI Agent</span><span class="tag">Loop Engineering</span><span class="tag">Harness Engineering</span><span class="tag">漏洞挖掘</span></div>
-        </div>
-      </article>
-
-      <!-- 2 -->
-      <article class="proj" data-cat="whitebox" data-reveal style="--d:.08s">
-        <div class="proj-head"><span class="proj-cat">白盒分析</span><span class="proj-no">/ 02</span></div>
-        <h3>自研白盒分析引擎 · 字节码 + AST</h3>
-        <p>自研基于字节码解析与 AST 解析两种形式的白盒分析软件，复用 IFDS、污点追踪等业界算法实现数据流分析，并设计自有 IR。</p>
-        <ul class="proj-list">
-          <li>字节码解析 + AST 解析双前端</li>
-          <li>自研 IR，支撑跨函数污点传播与数据流分析</li>
-          <li>覆盖 OWASP TOP10 常见漏洞</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">字节码</span><span class="tag">AST</span><span class="tag">IR</span><span class="tag">IFDS</span><span class="tag">污点追踪</span></div>
-        </div>
-      </article>
-
-      <!-- 3 -->
-      <article class="proj" data-cat="ai" data-reveal>
-        <div class="proj-head"><span class="proj-cat">AI 安全</span><span class="proj-no">/ 03</span></div>
-        <h3>鸿蒙单框架上架检测 · AI 静态代码分析</h3>
-        <p>探索基于 AI 的静态代码分析工具建设方案，并实践落地到鸿蒙单框架上架检测项目中，让 AI 分析能力走进真实上架检测流程。</p>
-        <ul class="proj-list">
-          <li>AI 静态分析方案从探索到落地实践</li>
-          <li>鸿蒙单框架上架检测场景应用</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">HarmonyOS</span><span class="tag">AI 静态分析</span><span class="tag">上架检测</span></div>
-        </div>
-      </article>
-
-      <!-- 4 -->
-      <article class="proj" data-cat="compliance" data-reveal style="--d:.08s">
-        <div class="proj-head"><span class="proj-cat">合规架构</span><span class="proj-no">/ 04</span></div>
-        <h3>AI × ISO/SAE 21434 车规信息安全</h3>
-        <p>主导基于 AI 的 ISO/SAE 21434 标准信息安全落地工作，完成需求导入阶段的信息安全特性识别，以及基于 AI 的合规报告分析顶层设计。</p>
-        <ul class="proj-list">
-          <li>标准条款 → 需求导入 → 信息安全特性识别</li>
-          <li>AI 合规报告分析顶层设计</li>
-          <li>相关安全架构设计获杭研所部长奖</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">ISO/SAE 21434</span><span class="tag">AI 合规</span><span class="tag">安全架构</span></div>
-        </div>
-      </article>
-
-      <!-- 5 -->
-      <article class="proj" data-cat="offense" data-reveal style="--d:.16s">
-        <div class="proj-head"><span class="proj-cat">渗透攻防</span><span class="proj-no">/ 05</span></div>
-        <h3>整车网络安全保障 · 赛力斯 / 尊界 / 享界</h3>
-        <p>带领赛力斯、尊界、享界等项目的网络安全上线测试、例行安全检查与渗透测试，保障项目上线零信息安全缺陷，并收获客户感谢信。</p>
-        <ul class="proj-list">
-          <li>上线零信息安全缺陷 · 客户感谢信</li>
-          <li>赛力斯 M9 成功上市，月销破万 · 团体冲锋奖</li>
-          <li>M8 按期交付 · 个人信息安全冲锋奖</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">整车安全</span><span class="tag">渗透测试</span><span class="tag">上线保障</span></div>
-        </div>
-      </article>
-
-      <!-- 6 -->
-      <article class="proj wide" data-cat="offense" data-reveal>
-        <div class="proj-head"><span class="proj-cat">渗透攻防</span><span class="proj-no">/ 06</span></div>
-        <h3>OctoPus · 基于 ATT&amp;CK 的自动化渗透框架</h3>
-        <p>参与并主导基于 ATT&amp;CK 的自动化渗透测试框架 OctoPus 的设计与开发；主导车 BU MDC 产品线自动化渗透的设计和落地，基于采购系统完成渗透编排；完成基于 AI 的自动化渗透测试顶层设计。</p>
-        <ul class="proj-list">
-          <li>ATT&amp;CK 驱动的自动化渗透编排框架</li>
-          <li>AI 自动化渗透：以插桩数据作为训练数据，以 ATT&amp;CK 为框架</li>
-          <li>车 BU MDC 产品线完成设计与落地，形成顶层设计</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">ATT&amp;CK</span><span class="tag">OctoPus</span><span class="tag">自动化渗透</span><span class="tag">AI 渗透</span></div>
-        </div>
-      </article>
-
-      <!-- 7 -->
-      <article class="proj" data-cat="engineering" data-reveal style="--d:.08s">
-        <div class="proj-head"><span class="proj-cat">安全工程</span><span class="proj-no">/ 07</span></div>
-        <h3>CodeQL / Clang 二次开发 + Java 插桩审计</h3>
-        <p>二次开发 CodeQL 和 Clang，覆盖 Java 与 C 语言，新增白盒审计工具插件；使用 Java 插桩技术开发 JavaWeb 工具，提升团队漏洞从发现到闭环的效率。</p>
-        <ul class="proj-list">
-          <li>CodeQL / Clang 规则与插件能力扩展</li>
-          <li>Java 插桩 JavaWeb 审计工具，赋能团队</li>
-          <li>落地 SDLC 渗透测试：STRIDE 分析与测试活动方案</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">CodeQL</span><span class="tag">Clang</span><span class="tag">Java 插桩</span><span class="tag">SDL / STRIDE</span></div>
-        </div>
-      </article>
-
-      <!-- 8 -->
-      <article class="proj" data-cat="engineering" data-reveal>
-        <div class="proj-head"><span class="proj-cat">安全工程</span><span class="proj-no">/ 08</span></div>
-        <h3>机器学习 WAF · 攻击数据识别（京东）</h3>
-        <p>在京东科技使用机器学习技术识别攻击数据，准确率达到 88%；同时落地基于正则的攻击数据识别，运营京东金融 SRC 并自研被动扫描器。</p>
-        <ul class="proj-list">
-          <li>机器学习攻击识别准确率 88% · 正则 WAF 识别</li>
-          <li>京东金融 SRC 运营，多次发现核心系统漏洞、阻止带伤上线</li>
-          <li>业余实现被动扫描器，了解 HIDS 系统 · 季度高绩效</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">机器学习</span><span class="tag">WAF</span><span class="tag">被动扫描</span><span class="tag">HIDS</span></div>
-        </div>
-      </article>
-
-      <!-- 9 -->
-      <article class="proj wide" data-cat="opensource" data-reveal style="--d:.08s">
-        <div class="proj-head"><span class="proj-cat">开源</span><span class="proj-no">/ 09</span></div>
-        <h3>秋夜海棠 · AI 白盒审计助手</h3>
-        <p>开源在 Gitee 的人工智能白盒审计助手，把大模型能力融入代码审计工作流；GitHub @hatface 另有 RASP、HIDS、会话利用等多项安全研究开源项目。</p>
-        <ul class="proj-list">
-          <li>AI 白盒审计工作流实践</li>
-          <li>Gitee：flycat / qiuyehaitang</li>
-        </ul>
-        <div class="proj-foot">
-          <div class="proj-tags"><span class="tag">开源</span><span class="tag">AI 白盒</span><span class="tag">Gitee</span></div>
-          <a class="proj-link" href="https://gitee.com/flycat/qiuyehaitang" target="_blank" rel="noopener">查看仓库
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
-      </article>
-    </div>
+<!-- ==================== 履历 ==================== -->
+<section class="section" id="career">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">履历</p>
+    <h2 class="title">职业轨迹。</h2>
   </div>
+  <ol class="career">
+    <li data-reveal><span class="yr">2007–2014</span><div><h3>哈尔滨工业大学 · 软件工程</h3><p>本科 / 硕士 · 三好学生 · 优秀班干部</p></div></li>
+    <li data-reveal><span class="yr">早期</span><div><h3>Opera · 软件工程师</h3><p>浏览器模块研发与软件包发布</p></div></li>
+    <li data-reveal><span class="yr">2012–2014</span><div><h3>腾讯 · QQ 输入法</h3><p>词库与输入准确率 · 中英混输</p></div></li>
+    <li data-reveal><span class="yr">2014–2018</span><div><h3>国家电网（新疆）· 网络安全</h3><p>IDC 安全建设 · 护网行动 · 国网竞赛第四名 · 创新工作室负责人</p></div></li>
+    <li data-reveal><span class="yr">2018–2019</span><div><h3>京东科技 · 软件 &amp; 网络安全开发</h3><p>机器学习 WAF 准确率 88% · 京东金融 SRC · 季度高绩效</p></div></li>
+    <li data-reveal><span class="yr">2019–至今</span><div><h3>华为 · 网络安全开发 PL / SE</h3><p>AI for Security · 白盒引擎 · 整车安全零缺陷 · 信息安全架构</p></div></li>
+  </ol>
 </section>
 
-<!-- ==================== 04 CVE 与荣誉 ==================== -->
-<section id="honors">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">04 / CVE &amp; HONORS</div>
-      <div class="sec-titles"><h2 class="sec-title">漏洞致谢与荣誉<em>CVE Credits · Awards · Certs</em></h2></div>
-      <p class="sec-sub">真实世界的漏洞编号，与一路走来的奖章。</p>
-      <div class="sec-ghost" aria-hidden="true">CREDITS</div>
-    </div>
-
-    <div class="cve-panel" data-reveal>
-      <div class="cve-bar">
-        <span class="c-pk">$</span> <b>cat /etc/security/cve_credits</b>
-        <span class="sp"></span>
-        <span class="hint">点击任意编号复制</span>
-      </div>
-      <div class="cve-body">
-        <div class="cve-top">
-          <div class="cve-big grad">8</div>
-          <p>项 CVE 漏洞编号致谢 · <span style="color:var(--green)">nginx credited</span> · 多项信息安全专利</p>
-        </div>
-        <div class="cve-grid" id="cveGrid">
-          <button class="cve" data-cve="CVE-2026-62946" title="点击复制">CVE-2026-62946</button>
-          <button class="cve" data-cve="CVE-2026-64685" title="点击复制">CVE-2026-64685</button>
-          <button class="cve" data-cve="CVE-2026-63620" title="点击复制">CVE-2026-63620</button>
-          <button class="cve" data-cve="CVE-2026-63045" title="点击复制">CVE-2026-63045</button>
-          <button class="cve" data-cve="CVE-2026-63292" title="点击复制">CVE-2026-63292</button>
-          <button class="cve" data-cve="CVE-2026-46729" title="点击复制">CVE-2026-46729</button>
-          <button class="cve" data-cve="CVE-2026-48005" title="点击复制">CVE-2026-48005</button>
-          <button class="cve" data-cve="CVE-2026-63686" title="点击复制">CVE-2026-63686</button>
-        </div>
-        <div class="cve-note">
-          <span class="tag hot">nginx · credited</span>
-          <span class="tag">多项信息安全专利</span>
-          <span class="tag">FreeBuf 安全媒体作者</span>
-          <span class="tag">补天 / 漏洞盒子 / BSRC 白帽子</span>
-          <span class="tag">小米 SRC 漏洞质量第三名</span>
-          <span class="tag">阿里 SRC 月度第三名</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="honor-grid">
-      <div class="honor-card" data-reveal>
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-2.6L17 22l-1.5-8.5"/></svg>华为体系荣誉</h3>
-        <ul>
-          <li>杭研所长奖 · 先锋奖</li>
-          <li>数据通信产品线总裁奖</li>
-          <li>安全产品领域年度优秀团队</li>
-          <li>数据通信研发部长奖</li>
-          <li>质量之星 · 明日之星</li>
-        </ul>
-      </div>
-      <div class="honor-card" data-reveal style="--d:.08s">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.6L12 16.4 6.1 19.9l1.5-6.6L2.5 8.8l6.8-.6z"/></svg>项目战功</h3>
-        <ul>
-          <li>赛力斯 M9 团体冲锋奖<small>上市月销破万</small></li>
-          <li>赛力斯 M8 个人信息安全冲锋奖<small>按期交付</small></li>
-          <li>杭研所部长奖<small>AI 车规 &amp; 渗透顶层设计</small></li>
-          <li>鸿蒙星盾 · 金码奖</li>
-        </ul>
-      </div>
-      <div class="honor-card" data-reveal style="--d:.16s">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5M12 14v4M8.5 21h7M9.5 18h5"/></svg>竞赛与社区</h3>
-        <ul>
-          <li>国网信息安全竞赛 第四名<small>2018.03</small></li>
-          <li>国网信息安全竞赛 第五名<small>2017.07</small></li>
-          <li>首次入围国网信息安全总决赛<small>2017.11</small></li>
-          <li>首次入选国网对外竞赛选拔赛<small>2018.04</small></li>
-          <li>国网内部漏洞奖金 1 万余元 · 多次挖掘内网漏洞达成横向渗透</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="cert-grid">
-      <div class="cert" data-reveal>
-        <div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7.5 22l4.5-2.4L16.5 22l-1.1-8.4"/><path d="M10 9l1.5 1.5L14.5 7.5"/></svg></div>
-        <div><b>CAISP · 持证</b><span>AI 安全专业认证 · 持证人</span></div>
-      </div>
-      <div class="cert" data-reveal style="--d:.08s">
-        <div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <div><b>华为体系 5 大领域专业级认证</b><span>开发 · 安全测试 · 架构设计 · 安全架构设计 等</span></div>
-      </div>
-      <div class="cert" data-reveal style="--d:.16s">
-        <div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.4V17c1.4 1.4 3.2 2 5 2s3.6-.6 5-2v-4.6"/><path d="M21 10v5"/></svg></div>
-        <div><b>哈尔滨工业大学 · 软件工程</b><span>本科 2007–2011 · 硕士 2011–2014</span></div>
-      </div>
-    </div>
+<!-- ==================== 终端 ==================== -->
+<section class="section" id="terminal">
+  <div class="sec-head" data-reveal>
+    <p class="eyebrow">交互终端</p>
+    <h2 class="title">命令行的<span class="grad">自我介绍。</span></h2>
   </div>
-</section>
-
-<!-- ==================== 05 职业履历 ==================== -->
-<section id="career">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">05 / CAREER</div>
-      <div class="sec-titles"><h2 class="sec-title">职业轨迹<em>Career Timeline · 2012 → Now</em></h2></div>
-      <p class="sec-sub">腾讯、国家电网、京东、华为 —— 每一步都扎在安全一线。</p>
-      <div class="sec-ghost" aria-hidden="true">CAREER</div>
+  <div class="term-shell" data-reveal>
+    <div class="term-side">
+      <img src="https://aka.doubaocdn.com/s/okFnvPUTVE" width="1080" height="608" alt="一枚悬浮的黑色键帽，边缘泛着青光" loading="lazy" decoding="async">
     </div>
-
-    <div class="timeline">
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">2007 — 2014</span>
-        <div class="tl-card">
-          <div class="tl-org">哈尔滨工业大学 · 软件工程</div>
-          <div class="tl-role">本科 2007–2011 / 硕士 2011–2014</div>
-          <ul>
-            <li>软件工程本硕，系统夯实工程与系统功底</li>
-            <li>三好学生 · 优秀班干部</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">EARLY</span>
-        <div class="tl-card">
-          <div class="tl-org">Opera · 软件工程师</div>
-          <div class="tl-role">Software Engineer</div>
-          <ul>
-            <li>负责 Opera 浏览器模块研发与软件包发布</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">2012.07 — 2014.01</span>
-        <div class="tl-card">
-          <div class="tl-org">腾讯科技 · QQ 输入法</div>
-          <div class="tl-role">软件开发</div>
-          <ul>
-            <li>负责 QQ 输入法词库制作与输入准确率提升</li>
-            <li>参与中英混输 feature 开发</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">2014.01 — 2018.08</span>
-        <div class="tl-card">
-          <div class="tl-org">国家电网（新疆）· 网络安全</div>
-          <div class="tl-role">信息安全体系建设 / 攻防研究</div>
-          <ul>
-            <li>参与新疆公司 IDC 机房建设，部署 WAF / IDS / IPS / 数据库审计 / 防火墙 / 流量审计，熟悉 Nginx / Tomcat / Apache 加固</li>
-            <li>挖掘内外网漏洞并多次拿下 shell、达成横向渗透，获内部漏洞奖金 1 万余元</li>
-            <li>担任「孔振创新工作室」负责人；参与护网行动与『一带一路』信息安全检查</li>
-            <li>2017 国网信息安全竞赛第五名 → 2018 第四名，首次入围总决赛与对外竞赛选拔赛</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">2018.08 — 2019.04</span>
-        <div class="tl-card">
-          <div class="tl-org">京东科技 · 软件 &amp; 网络安全开发</div>
-          <div class="tl-role">Security Developer</div>
-          <ul>
-            <li>机器学习 WAF 攻击数据识别，准确率达 88%；正则 WAF 攻击识别</li>
-            <li>京东金融 SRC 运营维护，多次发现核心系统漏洞、阻止系统带伤上线</li>
-            <li>业余实现被动扫描器用于 SRC 漏洞挖掘；了解 HIDS 系统</li>
-            <li>获得季度高绩效奖励</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item" data-reveal>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <span class="tl-period">2019.04 — 至今</span>
-        <div class="tl-card">
-          <div class="tl-org">华为 · 软件开发 / 网络安全开发 · PL / SE</div>
-          <div class="tl-role">安全测试 · 安全攻防技术研究 · 网络安全架构设计</div>
-          <ul>
-            <li>AI for Security 持续漏洞发现；自研字节码 / AST 白盒分析引擎与自有 IR</li>
-            <li>主导整车项目网络安全保障与 AI × ISO/SAE 21434 合规落地，上线零信息安全缺陷</li>
-            <li>主导 OctoPus 自动化渗透框架与基于 AI 的自动化渗透顶层设计</li>
-            <li>获杭研所长奖-先锋奖、数据通信产品线总裁奖、质量之星、明日之星等荣誉</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 06 交互终端 ==================== -->
-<section id="terminal">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-idx">06 / TERMINAL</div>
-      <div class="sec-titles"><h2 class="sec-title">交互终端<em>Try It · Type a command</em></h2></div>
-      <p class="sec-sub">比起长简历，你也可以直接问终端。</p>
-      <div class="sec-ghost" aria-hidden="true">SHELL</div>
-    </div>
-
-    <div class="cmd-chips" data-reveal>
-      <button class="cmd-chip" data-cmd="help">help</button>
-      <button class="cmd-chip" data-cmd="whoami">whoami</button>
-      <button class="cmd-chip" data-cmd="skills">skills</button>
-      <button class="cmd-chip" data-cmd="projects">projects</button>
-      <button class="cmd-chip" data-cmd="cve">cve</button>
-      <button class="cmd-chip" data-cmd="awards">awards</button>
-      <button class="cmd-chip" data-cmd="timeline">timeline</button>
-      <button class="cmd-chip" data-cmd="contact">contact</button>
-      <button class="cmd-chip" data-cmd="matrix">matrix</button>
-      <button class="cmd-chip" data-cmd="sudo">sudo</button>
-    </div>
-
-    <div class="xterm term" data-reveal style="--d:.08s">
+    <div class="xterm">
       <div class="term-bar">
         <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="term-title">visitor@kongzhen: ~ — interactive shell</div>
-        <div class="term-live">TTY-1</div>
+        <div class="term-title">visitor@kongzhen: ~</div>
+        <div class="term-live">TTY</div>
       </div>
       <div class="term-body xterm-out" id="termOut" aria-live="polite"></div>
       <form class="xterm-inrow" id="termForm" autocomplete="off">
-        <label class="ps1" for="termInput">visitor@kongzhen:~$ <b>#</b></label>
-        <input class="xterm-input" id="termInput" type="text" placeholder="输入命令，例如 help" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="终端命令输入">
+        <label class="ps1" for="termInput">visitor@kongzhen:~$</label>
+        <input class="xterm-input" id="termInput" type="text" placeholder="输入 help" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="终端命令输入">
       </form>
     </div>
   </div>
+  <div class="cmd-chips" data-reveal>
+    <button class="cmd-chip" data-cmd="help">help</button>
+    <button class="cmd-chip" data-cmd="whoami">whoami</button>
+    <button class="cmd-chip" data-cmd="skills">skills</button>
+    <button class="cmd-chip" data-cmd="projects">projects</button>
+    <button class="cmd-chip" data-cmd="cve">cve</button>
+    <button class="cmd-chip" data-cmd="awards">awards</button>
+    <button class="cmd-chip" data-cmd="contact">contact</button>
+    <button class="cmd-chip" data-cmd="matrix">matrix</button>
+    <button class="cmd-chip" data-cmd="sudo">sudo</button>
+  </div>
 </section>
 
-<!-- ==================== 07 联系 ==================== -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-card" data-reveal>
-      <div class="contact-kicker">// OPEN TO CONNECT</div>
-      <h2 class="contact-title">把攻击视角，转化为防御能力</h2>
-      <p class="contact-sub">网络安全 &amp; AI 安全开发工程师 · CAISP · 哈工大软件工程硕士<br>关注 <b>AI for Security、白盒静态分析、车联网安全、安全架构</b> —— 欢迎交流技术、开源与机会。</p>
-      <div class="links">
-        <a class="link-card" href="https://github.com/hatface" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          <b>GitHub</b><span>@hatface</span>
-        </a>
-        <a class="link-card" href="https://github.com/kongzhenhit-code" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          <b>GitHub</b><span>@kongzhenhit-code</span>
-        </a>
-        <a class="link-card" href="https://gitee.com/flycat" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1-.2-2-.5-2.8H12"/><circle cx="12" cy="12" r="3"/></svg>
-          <b>Gitee</b><span>@flycat</span>
-        </a>
-        <a class="link-card" href="https://gitee.com/flycat/qiuyehaitang" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 4.2 4.6.6-3.4 3.2.9 4.6L12 13.4 7.9 15.6l.9-4.6L5.4 7.8 10 7.2z"/><path d="M5 19h14M8 21.5h8"/></svg>
-          <b>秋夜海棠</b><span>AI 白盒审计助手</span>
-        </a>
-        <a class="link-card" href="https://my.oschina.net/u/812640" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
-          <b>技术博客</b><span>my.oschina.net</span>
-        </a>
-      </div>
+<!-- ==================== 联系 ==================== -->
+<section class="contact" id="contact">
+  <img class="contact-bg" src="https://aka.doubaocdn.com/s/xf4l5epzKM" width="1400" height="630" alt="" loading="lazy" decoding="async">
+  <div class="contact-inner" data-reveal>
+    <p class="eyebrow">CONTACT</p>
+    <h2>期待与你交流。</h2>
+    <p class="contact-sub">AI for Security · 白盒静态分析 · 车联网安全 · 安全架构</p>
+    <div class="links">
+      <a href="https://github.com/hatface" target="_blank" rel="noopener"><b>GitHub</b><span>@hatface</span></a>
+      <a href="https://github.com/kongzhenhit-code" target="_blank" rel="noopener"><b>GitHub</b><span>@kongzhenhit-code</span></a>
+      <a href="https://gitee.com/flycat" target="_blank" rel="noopener"><b>Gitee</b><span>@flycat</span></a>
+      <a href="https://gitee.com/flycat/qiuyehaitang" target="_blank" rel="noopener"><b>秋夜海棠</b><span>AI 白盒审计助手</span></a>
+      <a href="https://my.oschina.net/u/812640" target="_blank" rel="noopener"><b>技术博客</b><span>my.oschina.net</span></a>
     </div>
   </div>
 </section>
@@ -700,16 +309,14 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div>© 2026 孔振 KONG ZHEN · 网络安全 &amp; AI 安全开发工程师</div>
-    <div class="mono">手写 HTML / CSS / JS 打造 · 无框架 · 部署于 GITHUB PAGES</div>
-    <a class="up" href="#home">回到顶部 <span aria-hidden="true">↑</span></a>
+    <span>© 2026 孔振 KONG ZHEN</span>
+    <span>手写 HTML / CSS / JS · GitHub Pages</span>
+    <a href="#top">回到顶部 ↑</a>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
 <script src="./app.js"></script>
 </body>
 </html>
