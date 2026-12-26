@@ -1,6 +1,6 @@
 # 孔振 · KONG ZHEN — 个人能力展示站
 
-> 网络安全 & AI 安全开发工程师 · CAISP · 哈尔滨工业大学软件工程硕士  
+> 网络安全 & AI 安全开发工程师 · CISSP · CAISP · 哈尔滨工业大学软件工程硕士  
 > **把攻击视角，变成防御能力。**
 
 在线访问：**https://kongzhenhit-code.github.io/**
