@@ -316,7 +316,7 @@
         });
       },
       whoami: function () {
-        line('<span class="ok">孔振 (KONG ZHEN)</span> · 网络安全 &amp; AI 安全开发工程师 · CAISP');
+        line('<span class="ok">孔振 (KONG ZHEN)</span> · 网络安全 &amp; AI 安全开发工程师 · CISSP · CAISP');
         line('14 年技术生涯 / 12 年安全攻防一线 · 哈工大软件工程硕士');
         line('现于华为从事网络安全开发、安全测试与安全架构设计 <span class="v">(2019.04 → 至今)</span>');
         line('<span class="v">方向：AI for Security · 白盒静态分析 · 整车网络安全 · 自动化渗透</span>');
@@ -352,7 +352,7 @@
         line('<span class="ok">华为体系：</span>杭研所长奖-先锋奖 · 数据通信产品线总裁奖 · 安全产品领域年度优秀团队 · 数据通信研发部长奖 · 质量之星 · 明日之星');
         line('<span class="ok">项目战功：</span>赛力斯 M9 团体冲锋奖 · M8 个人信息安全冲锋奖 · 杭研所部长奖 · 鸿蒙星盾金码奖');
         line('<span class="ok">竞赛：</span>国网信息安全竞赛第四名(2018.03) / 第五名(2017.07) · 首次入围总决赛 · 首次入选对外竞赛选拔赛');
-        line('<span class="ok">认证：</span>CAISP · 华为 5 大领域专业级认证（开发 / 安全测试 / 架构设计 / 安全架构设计 等）');
+        line('<span class="ok">认证：</span>CISSP 信息系统安全专业认证 · CAISP · 华为 5 大领域专业级认证（开发 / 安全测试 / 架构设计 / 安全架构设计 等）');
       },
       timeline: function () {
         line('  <span class="k wide">2007–2014</span><span class="v">哈尔滨工业大学 · 软件工程 本科 / 硕士</span>');
@@ -380,7 +380,7 @@
         line('<span class="v">技术层面的玩笑 —— 不过可以直接看我的开源：</span> <a href="https://github.com/hatface" target="_blank" rel="noopener">github.com/hatface</a>');
       },
       date: function () { line('<span class="v">' + esc(new Date().toString()) + '</span>'); },
-      uname: function () { line('<span class="v">KongZhenOS 14.0 "AI-for-Security" x86_64 · CAISP</span>'); },
+      uname: function () { line('<span class="v">KongZhenOS 14.0 "AI-for-Security" x86_64 · CISSP · CAISP</span>'); },
       ls: function () { line('<span class="k">about</span>  <span class="k">capabilities</span>  <span class="k">projects</span>  <span class="k">honors</span>  <span class="k">career</span>  <span class="k">terminal</span>  <span class="k">contact</span>'); },
       echo: function (args) { line('<span class="v">' + esc(args.join(' ')) + '</span>'); },
       open: function (args) {
